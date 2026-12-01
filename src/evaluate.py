@@ -1,25 +1,5 @@
 import numpy as np
 import pandas as pd
-import os, urllib.request, zipfile
-
-url = "https://github.com/ryannewhouse11/FoodReviewData/releases/latest/download/recipereview.zip"
-urllib.request.urlretrieve(url, "/content/recipereview.zip")
-
-with zipfile.ZipFile("/content/recipereview.zip") as z:
-  csv_files = [
-      name for name in z.namelist()
-      if name.lower().endswith(".csv") and not name.startswith("_MACOSX/")
-  ]
-  with z.open(csv_files[0]) as f:
-    ratings = pd.read_csv(
-        f,
-        sep=",",
-        header=0,
-        names=["num_records", "recipe_number", "recipe_code", "recipe_name",
-               "comment_id", "user_id", "user_name", "user_reputation", "created_at",
-               "reply_count", "thumbs_up", "thumbs_down", "stars", "best_score", "text"]
-    )
-
 
 
 def split_ratings(ratings, test_frac=0.10, seed=0):
@@ -41,11 +21,6 @@ def split_ratings(ratings, test_frac=0.10, seed=0):
       item_left[recipe_code] -= 1
 
   return ratings.iloc[~is_test].copy(), ratings.iloc[is_test].copy()  # returns the integer
-
-train, test = split_ratings(ratings)
-user_ids = pd.Index(train["user_id"].unique())
-recipe_ids = pd.Index(train["recipe_code"].unique())
-N_USERS, N_ITEMS = len(user_ids), len(recipe_ids)
 
 def to_matrix(df):
   n_users = int(df["user_id"].max())
