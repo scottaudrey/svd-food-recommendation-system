@@ -227,3 +227,8 @@ ml-100k.zip
 
 # Repo cloned into Colab by the notebooks
 svd-food-recommendation-system/
+
+.venv/
+recipereview.zip
+__pycache__/
+.ipynb_checkpoints/
