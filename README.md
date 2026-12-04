@@ -12,11 +12,10 @@ likes? If we use a list of recipes and their ratings, can we use that data to fi
 
 ## The idea
 Put the ratings in a matrix: one row per user, one column per
-recipe. 94% of it is empty. If tastes depend on a few hidden
+recipe. About 98.8% of the ratings matrix is empty. If tastes depend on a few hidden
 factors, the full matrix should be close to low rank. We predict the baseline (average + user effect + recipe effect), then let the
 SVD fill in the personal part with its best rank-k approximation.
-We hid 10% of the ratings as a test set and never used them to
-build any model.
+We held out 482 of 15,795 ratings (3.1%) for testing and used the remaining ratings for training and validation.
 
 ## Results
 1. **The averages have lower validation RMSEs than baseline + SVD, with them ranging from 0.6628 to 0.6638 compared to 0.8775 to 0.8795.**
