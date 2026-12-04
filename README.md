@@ -2,7 +2,7 @@
 
 ![Test error of every model we built](figures/hero.png)
 
-**The best model is from the recipe average where it predicts hidden ratings within 0.652 stars (RMSE). It is 1% better than the overall average (0.653).**
+**The rank-1 SVD model had the lowest test RMSE at 0.6501 stars across 482 held-out ratings, about .23% lower than the recipe-average baseline (0.6516).**
 
 
 
