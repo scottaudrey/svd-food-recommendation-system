@@ -18,9 +18,9 @@ SVD fill in the personal part with its best rank-k approximation.
 We held out 482 of 15,795 ratings (3.1%) for testing and used the remaining ratings for training and validation.
 
 ## Results
-1. **The averages have lower validation RMSEs than baseline + SVD, with them ranging from 0.6628 to 0.6638 compared to 0.8775 to 0.8795.**
+1. **Rank-1 SVD with recipe-average filling performed best on the validation set.** Its validation RMSE was 0.6628, compared with 0.8774 for the best baseline-plus-SVD model and 0.8738 for the best iterative SVD model.**
    
-![Test error against k](figures/rmse_vs_k.png)
+![Validation RMSE by SVD rank](figures/rmse_vs_k.png)
 2. **Through analysis, it seems as if the SVD did not separate recipes based on taste or type of food, but rather looks for one item, such as Cheeseburger Soup for factor 1 (+0.941) , Creamy White Chili for factor 2 (-0.888), and Teriyaki Chicken Thighs for factor 3 (+0.851).** 
 
 ## Limitations
@@ -33,16 +33,12 @@ Runtime -> Run all. Each notebook downloads the data itself.
 Our functions are in `src/evaluate.py` and `src/models.py`.
 
 ## Data and references
-- MovieLens 100K, GroupLens Research
-(https://grouplens.org/datasets/movielens/100k/). Not included
-here, as required by its license.
-- F. M. Harper and J. A. Konstan (2015), The MovieLens Datasets:
-History and Context, ACM TiiS 5(4).
+- Ali, A., Matuszewski, S., & Czupyt, J. (2023). [Recipe Reviews and User Feedback](https://doi.org/10.24432/C5FG95) [Dataset]. UCI Machine Learning Repository. Licensed under CC BY 4.0. The notebooks download a copy from our GitHub release.
 - C. Eckart and G. Young (1936), The approximation of one matrix
 by another of lower rank, Psychometrika 1, 211-218.
 
 ## Use of AI tools
-[Honest and specific: which tools, for what.]
+We used ChatGPT to review the repository against Milestone requirements to verify completion.
 
 ## About
 Audrey Scott, Ryan Newhouse, Joshua Gould, Ishaan Cheema, Rivers Amyette, MATH 344L, University of South Carolina, Fall 2026.
