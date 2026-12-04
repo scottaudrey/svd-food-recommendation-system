@@ -18,7 +18,7 @@ SVD fill in the personal part with its best rank-k approximation.
 We held out 482 of 15,795 ratings (3.1%) for testing and used the remaining ratings for training and validation.
 
 ## Results
-1. **Rank-1 SVD with recipe-average filling performed best on the validation set.** Its validation RMSE was 0.6628, compared with 0.8774 for the best baseline-plus-SVD model and 0.8738 for the best iterative SVD model.**
+1. **Rank-1 SVD with recipe-average filling performed best on the validation set.** Its validation RMSE was 0.6628, compared with 0.8774 for the best baseline-plus-SVD model and 0.8738 for the best iterative SVD model.
    
 ![Validation RMSE by SVD rank](figures/rmse_vs_k.png)
 2. **Through analysis, it seems as if the SVD did not separate recipes based on taste or type of food, but rather looks for one item, such as Cheeseburger Soup for factor 1 (+0.941) , Creamy White Chili for factor 2 (-0.888), and Teriyaki Chicken Thighs for factor 3 (+0.851).** 
